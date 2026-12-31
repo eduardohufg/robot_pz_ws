@@ -256,11 +256,9 @@ src/
 | Par máximo por motor | 0.30 N·m | **supuesto** |
 | Masa total | 2.5 kg | estimada |
 | LiDAR | LDROBOT STL-19P, a 17 cm del piso | CAD |
-| Cámara | Raspberry Pi Camera Module v2, a 10.7 cm del piso | añadida al CAD |
-| IMU | 6 ejes, sobre el eje de las ruedas | añadida al CAD |
+| Cámara | Raspberry Pi Camera Module v2, a 10.7 cm del piso | CAD |
+| IMU | 6 ejes, sobre el eje de las ruedas | CAD |
 | Batería | 3S de 5200 mAh | supuesta |
-
-El soporte de la cámara está en `src/robot_pz_description/cad/`, en STEP y STL. No se ha impreso ni probado.
 
 ## Límites de la simulación
 

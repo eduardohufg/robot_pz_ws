@@ -1,0 +1,377 @@
+# Verdad de terreno semántica de worlds/departamento.sdf (m y rad)
+# clase: nombre en español | coco: etiqueta más cercana en COCO, null si no existe | sobre: mueble que lo sostiene
+# meta: pose alcanzable para el robot, mirando al objeto (a unos 60 cm)
+# observar: pose alcanzable desde donde el objeto se ve mejor con la cámara; puede quedar en otro cuarto
+mundo: departamento
+descripcion: 'Departamento de 8.4 x 6.6 m: sala y comedor abiertos, cocina en línea, recámara y baño'
+frame: map
+nota: map coincide con el origen del mundo si el robot aparece en x=0 y=0 yaw=0
+cuartos:
+- id: sala
+  nombre: sala
+  nombre_en: living room
+  poligono:
+  - [-4.2, -3.3]
+  - [1.4, -3.3]
+  - [1.4, 0.7]
+  - [-4.2, 0.7]
+  meta: {x: -1.13, y: -1.31}
+  objetos: [sofa_1, tapete_1, mesa_de_centro_1, mueble_de_tv_1, television_1, sillon_1, planta_1, lampara_1, cuadro_1]
+- id: comedor
+  nombre: comedor
+  nombre_en: dining room
+  poligono:
+  - [-1.0, 0.7]
+  - [1.4, 0.7]
+  - [1.4, 3.3]
+  - [-1.0, 3.3]
+  meta: {x: 0.19, y: 1.65}
+  objetos: [mesa_de_comedor_1, silla_1, silla_2, silla_3, florero_1]
+- id: cocina
+  nombre: cocina
+  nombre_en: kitchen
+  poligono:
+  - [-4.2, 0.7]
+  - [-1.0, 0.7]
+  - [-1.0, 3.3]
+  - [-4.2, 3.3]
+  meta: {x: -2.59, y: 1.95}
+  objetos: [refrigerador_1, gabinete_de_cocina_1, estufa_1, gabinete_de_cocina_2, microondas_1, alacena_1, campana_de_cocina_1, bote_de_basura_1]
+- id: recamara
+  nombre: recámara
+  nombre_en: bedroom
+  poligono:
+  - [1.4, -0.9]
+  - [4.2, -0.9]
+  - [4.2, 3.3]
+  - [1.4, 3.3]
+  meta: {x: 2.79, y: 0.53}
+  objetos: [cama_1, buro_1, ropero_1, comoda_1, ventana_1, cuadro_2]
+- id: bano
+  nombre: baño
+  nombre_en: bathroom
+  poligono:
+  - [1.4, -3.3]
+  - [4.2, -3.3]
+  - [4.2, -0.9]
+  - [1.4, -0.9]
+  meta: {x: 2.81, y: -1.93}
+  objetos: [inodoro_1, lavabo_1, tina_1, bote_de_basura_2]
+objetos:
+- id: sofa_1
+  clase: sofá
+  coco: couch
+  modelo: sofa_l_gris
+  cuarto: sala
+  centro: {x: -2.92, y: -2.03, z: 0.48}
+  yaw: 1.5708
+  tamano: [2.421, 2.445, 0.971]
+  meta: {x: -2.91, y: -0.29, yaw: -2.02}
+  observar: {x: -2.67, y: 1.23, yaw: -1.647}
+- id: tapete_1
+  clase: tapete
+  coco: null
+  modelo: tapete_persa
+  cuarto: sala
+  centro: {x: -2.0, y: -1.15, z: 0.002}
+  yaw: 0
+  tamano: [1.7, 2.4, 0.004]
+  meta: {x: -0.55, y: -0.89, yaw: -2.964}
+- id: mesa_de_centro_1
+  clase: mesa de centro
+  coco: dining table
+  modelo: mesa_centro
+  cuarto: sala
+  centro: {x: -2.148, y: -1.2, z: 0.178}
+  yaw: 0
+  tamano: [0.683, 1.28, 0.355]
+  meta: {x: -1.89, y: 0.05, yaw: -1.775}
+  observar: {x: -0.69, y: -1.19, yaw: -3.135}
+- id: mueble_de_tv_1
+  clase: mueble de TV
+  coco: null
+  modelo: mueble_tv
+  cuarto: sala
+  centro: {x: 1.092, y: -2.54, z: 0.235}
+  yaw: 3.1416
+  tamano: [0.415, 1.4, 0.47]
+  meta: {x: 0.37, y: -2.55, yaw: 0.014}
+  observar: {x: -0.33, y: -2.09, yaw: -0.306}
+- id: television_1
+  clase: televisión
+  coco: tv
+  modelo: television
+  cuarto: sala
+  centro: {x: 1.165, y: -2.564, z: 0.834}
+  yaw: 3.1416
+  tamano: [0.049, 1.168, 0.716]
+  sobre: mueble_de_tv_1
+  meta: {x: 0.53, y: -2.57, yaw: 0.009}
+  observar: {x: -1.37, y: -1.95, yaw: -0.238}
+- id: sillon_1
+  clase: sillón
+  coco: couch
+  modelo: sillon_mostaza
+  cuarto: sala
+  centro: {x: -0.35, y: -2.75, z: 0.451}
+  yaw: 1.5708
+  tamano: [0.729, 0.84, 0.901]
+  meta: {x: -0.35, y: -1.79, yaw: -1.571}
+  observar: {x: -0.35, y: -0.55, yaw: -1.571}
+- id: planta_1
+  clase: planta
+  coco: potted plant
+  modelo: planta_grande
+  cuarto: sala
+  centro: {x: -3.717, y: 0.282, z: 0.702}
+  yaw: 0
+  tamano: [0.748, 0.733, 1.403]
+  meta: {x: -2.75, y: 0.27, yaw: 3.129}
+  observar: {x: -0.35, y: 0.29, yaw: -3.139}
+- id: lampara_1
+  clase: lámpara
+  coco: null
+  modelo: lampara_pie
+  cuarto: sala
+  centro: {x: -1.4, y: -3.05, z: 0.815}
+  yaw: 0
+  tamano: [0.4, 0.4, 1.63]
+  meta: {x: -1.41, y: -2.25, yaw: -1.558}
+  observar: {x: 0.67, y: -0.33, yaw: -2.221}
+- id: cuadro_1
+  clase: cuadro
+  coco: null
+  modelo: cuadro_1
+  cuarto: sala
+  centro: {x: -4.128, y: -1.9, z: 1.679}
+  yaw: 0
+  tamano: [0.034, 0.9, 0.65]
+  meta: {x: -2.83, y: -1.89, yaw: -3.134}
+- id: mesa_de_comedor_1
+  clase: mesa de comedor
+  coco: dining table
+  modelo: mesa_redonda
+  cuarto: comedor
+  centro: {x: 0.2, y: 2.15, z: 0.372}
+  yaw: 0
+  tamano: [1.1, 1.1, 0.745]
+  meta: {x: 0.05, y: 1.01, yaw: 1.44}
+  observar: {x: 0.87, y: 0.23, yaw: 1.907}
+- id: silla_1
+  clase: silla
+  coco: chair
+  modelo: silla_madera
+  cuarto: comedor
+  centro: {x: 0.2, y: 2.95, z: 0.45}
+  yaw: -1.5708
+  tamano: [0.43, 0.43, 0.9]
+  meta: {x: 0.19, y: 1.59, yaw: 1.708}
+- id: silla_2
+  clase: silla
+  coco: chair
+  modelo: silla_madera
+  cuarto: comedor
+  centro: {x: -0.5, y: 1.75, z: 0.45}
+  yaw: 0.5236
+  tamano: [0.43, 0.43, 0.9]
+  meta: {x: 0.27, y: 1.31, yaw: 2.498}
+  observar: {x: 1.05, y: 0.33, yaw: 2.4}
+- id: silla_3
+  clase: silla
+  coco: chair
+  modelo: silla_madera
+  cuarto: comedor
+  centro: {x: 0.9, y: 1.75, z: 0.45}
+  yaw: 2.618
+  tamano: [0.43, 0.43, 0.9]
+  meta: {x: 0.13, y: 1.31, yaw: 0.644}
+  observar: {x: -1.01, y: 0.79, yaw: 0.466}
+- id: florero_1
+  clase: florero
+  coco: vase
+  modelo: florero
+  cuarto: comedor
+  centro: {x: 0.2, y: 2.15, z: 0.9}
+  yaw: 0
+  tamano: [0.09, 0.121, 0.302]
+  sobre: mesa_de_comedor_1
+  meta: {x: 0.23, y: 1.49, yaw: 1.616}
+  observar: {x: 1.09, y: 0.09, yaw: 1.979}
+- id: refrigerador_1
+  clase: refrigerador
+  coco: refrigerator
+  modelo: refrigerador_acero
+  cuarto: cocina
+  centro: {x: -3.68, y: 2.87, z: 0.866}
+  yaw: -1.5708
+  tamano: [0.731, 0.916, 1.71]
+  meta: {x: -3.21, y: 1.99, yaw: 2.061}
+  observar: {x: -1.79, y: -0.29, yaw: 2.11}
+- id: gabinete_de_cocina_1
+  clase: gabinete de cocina
+  coco: sink
+  modelo: tarja_blanca
+  cuarto: cocina
+  centro: {x: -2.55, y: 2.939, z: 0.586}
+  yaw: -1.5708
+  tamano: [0.623, 1.2, 1.172]
+  meta: {x: -2.55, y: 2.03, yaw: 1.571}
+  observar: {x: -2.55, y: 0.17, yaw: 1.571}
+- id: estufa_1
+  clase: estufa
+  coco: oven
+  modelo: estufa
+  cuarto: cocina
+  centro: {x: -1.52, y: 2.905, z: 0.52}
+  yaw: -1.5708
+  tamano: [0.69, 0.76, 1.04]
+  meta: {x: -1.51, y: 1.99, yaw: 1.582}
+  observar: {x: -1.51, y: 0.43, yaw: 1.575}
+- id: gabinete_de_cocina_2
+  clase: gabinete de cocina
+  coco: null
+  modelo: gabinete_blanco
+  cuarto: cocina
+  centro: {x: -3.848, y: 1.75, z: 0.45}
+  yaw: 0
+  tamano: [0.623, 1.2, 0.9]
+  meta: {x: -2.93, y: 1.75, yaw: 3.142}
+  observar: {x: -1.69, y: 1.75, yaw: 3.142}
+- id: microondas_1
+  clase: microondas
+  coco: microwave
+  modelo: microondas
+  cuarto: cocina
+  centro: {x: -3.886, y: 1.75, z: 1.049}
+  yaw: 0
+  tamano: [0.388, 0.5, 0.29]
+  sobre: gabinete_de_cocina_2
+  meta: {x: -3.09, y: 1.75, yaw: 3.142}
+  observar: {x: -1.19, y: 1.57, yaw: 3.075}
+- id: alacena_1
+  clase: alacena
+  coco: null
+  modelo: alacena_blanca
+  cuarto: cocina
+  centro: {x: -2.55, y: 3.053, z: 1.764}
+  yaw: -1.5708
+  tamano: [0.373, 1.2, 0.62]
+  meta: {x: -2.55, y: 2.27, yaw: 1.571}
+- id: campana_de_cocina_1
+  clase: campana de cocina
+  coco: null
+  modelo: campana
+  cuarto: cocina
+  centro: {x: -1.52, y: 3.061, z: 1.895}
+  yaw: -1.5708
+  tamano: [0.342, 0.767, 0.704]
+  meta: {x: -1.51, y: 2.27, yaw: 1.583}
+- id: bote_de_basura_1
+  clase: bote de basura
+  coco: null
+  modelo: bote_basura
+  cuarto: cocina
+  centro: {x: -3.95, y: 0.98, z: 0.172}
+  yaw: 0
+  tamano: [0.285, 0.283, 0.343]
+  meta: {x: -3.21, y: 1.11, yaw: -2.968}
+  observar: {x: -2.91, y: 1.05, yaw: -3.074}
+- id: cama_1
+  clase: cama
+  coco: bed
+  modelo: cama_matrimonial
+  cuarto: recamara
+  centro: {x: 3.12, y: 2.2, z: 0.63}
+  yaw: -1.5708
+  tamano: [2.0, 2.035, 1.26]
+  meta: {x: 3.13, y: 0.61, yaw: 1.577}
+  observar: {x: 0.83, y: -1.03, yaw: 0.954}
+- id: buro_1
+  clase: buró
+  coco: null
+  modelo: buro_madera
+  cuarto: recamara
+  centro: {x: 1.8, y: 3.02, z: 0.273}
+  yaw: -1.5708
+  tamano: [0.376, 0.58, 0.545]
+  meta: {x: 1.81, y: 2.23, yaw: 1.583}
+  observar: {x: 1.81, y: 1.81, yaw: 1.579}
+- id: ropero_1
+  clase: ropero
+  coco: null
+  modelo: ropero_claro
+  cuarto: recamara
+  centro: {x: 3.83, y: -0.28, z: 1.072}
+  yaw: 3.1416
+  tamano: [0.64, 0.999, 2.143]
+  meta: {x: 2.95, y: 0.01, yaw: -0.318}
+  observar: {x: 0.33, y: 0.05, yaw: -0.094}
+- id: comoda_1
+  clase: cómoda
+  coco: null
+  modelo: comoda_nogal
+  cuarto: recamara
+  centro: {x: 2.68, y: -0.585, z: 0.422}
+  yaw: 1.5708
+  tamano: [0.499, 1.09, 0.845]
+  meta: {x: 2.69, y: 0.25, yaw: -1.583}
+  observar: {x: 1.95, y: 1.35, yaw: -1.21}
+- id: ventana_1
+  clase: ventana
+  coco: null
+  modelo: ventana
+  cuarto: recamara
+  centro: {x: 4.14, y: 1.1, z: 1.599}
+  yaw: 3.1416
+  tamano: [0.07, 1.644, 1.189]
+  meta: {x: 3.51, y: 0.89, yaw: 0.322}
+  observar: {x: 0.93, y: 0.03, yaw: 0.322}
+- id: cuadro_2
+  clase: cuadro
+  coco: null
+  modelo: cuadro_2
+  cuarto: recamara
+  centro: {x: 3.12, y: 3.228, z: 1.779}
+  yaw: -1.5708
+  tamano: [0.034, 0.9, 0.65]
+  meta: {x: 1.95, y: 2.55, yaw: 0.525}
+- id: inodoro_1
+  clase: inodoro
+  coco: toilet
+  modelo: wc
+  cuarto: bano
+  centro: {x: 3.759, y: -1.45, z: 0.422}
+  yaw: 3.1416
+  tamano: [0.717, 0.43, 0.845]
+  meta: {x: 2.85, y: -1.71, yaw: 0.279}
+  observar: {x: 1.71, y: -1.45, yaw: 0.0}
+- id: lavabo_1
+  clase: lavabo
+  coco: sink
+  modelo: lavabo
+  cuarto: bano
+  centro: {x: 2.4, y: -1.128, z: 1.04}
+  yaw: -1.5708
+  tamano: [0.505, 0.84, 2.08]
+  meta: {x: 2.41, y: -1.97, yaw: 1.583}
+  observar: {x: -1.05, y: -2.37, yaw: 0.346}
+- id: tina_1
+  clase: tina
+  coco: null
+  modelo: tina
+  cuarto: bano
+  centro: {x: 3.33, y: -2.88, z: 0.357}
+  yaw: 1.5708
+  tamano: [0.76, 1.6, 0.714]
+  meta: {x: 3.33, y: -1.89, yaw: -1.571}
+  observar: {x: 3.25, y: -1.25, yaw: -1.522}
+- id: bote_de_basura_2
+  clase: bote de basura
+  coco: null
+  modelo: bote_basura
+  cuarto: bano
+  centro: {x: 1.68, y: -3.05, z: 0.172}
+  yaw: 0
+  tamano: [0.285, 0.283, 0.343]
+  meta: {x: 2.13, y: -2.45, yaw: -2.214}
+  observar: {x: 2.37, y: -2.25, yaw: -2.283}

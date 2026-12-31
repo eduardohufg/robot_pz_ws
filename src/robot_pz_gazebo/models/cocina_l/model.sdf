@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="cocina_l">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><pose>0 0 0 0 0 0.000000</pose><geometry><mesh><uri>model://cocina_l/meshes/cocina_l.dae</uri><scale>1.0 1.0 1.0</scale></mesh></geometry></visual>
+      <collision name="c"><pose>0 0 0 0 0 0.000000</pose><geometry><mesh><uri>model://cocina_l/meshes/cocina_l_colision.dae</uri><scale>1.0 1.0 1.0</scale></mesh></geometry></collision>
+    </link>
+  </model>
+</sdf>

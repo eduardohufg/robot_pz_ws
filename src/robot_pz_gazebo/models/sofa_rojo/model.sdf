@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="sofa_rojo">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://sofa_rojo/meshes/sofa_rojo.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>-0.0050 0.0000 0.4200 0 0 0</pose><geometry><box><size>0.8900 2.1000 0.8400</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,309 @@
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-12-30T02:13:16.130628</created>
+    <modified>2026-12-30T02:13:16.130637</modified>
+    <unit name="meter" meter="1.0"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="e_gris" name="e_gris">
+      <profile_COMMON>
+        <technique sid="common">
+          <phong>
+            <emission>
+              <color>0.0 0.0 0.0 1.0</color>
+            </emission>
+            <ambient>
+              <color>0.45 0.46 0.48 1.0</color>
+            </ambient>
+            <diffuse>
+              <color>0.45 0.46 0.48 1.0</color>
+            </diffuse>
+            <specular>
+              <color>0.08 0.08 0.08 1.0</color>
+            </specular>
+            <shininess>
+              <float>40.0</float>
+            </shininess>
+            <reflective>
+              <color>0.0 0.0 0.0 1.0</color>
+            </reflective>
+            <reflectivity>
+              <float>0.0</float>
+            </reflectivity>
+            <transparent>
+              <color>0.0 0.0 0.0 1.0</color>
+            </transparent>
+            <transparency>
+              <float>1.0</float>
+            </transparency>
+          </phong>
+        </technique>
+        <extra>
+          <technique profile="GOOGLEEARTH">
+            <double_sided>0</double_sided>
+          </technique>
+        </extra>
+      </profile_COMMON>
+    </effect>
+    <effect id="e_negro" name="e_negro">
+      <profile_COMMON>
+        <technique sid="common">
+          <phong>
+            <emission>
+              <color>0.0 0.0 0.0 1.0</color>
+            </emission>
+            <ambient>
+              <color>0.05 0.05 0.055 1.0</color>
+            </ambient>
+            <diffuse>
+              <color>0.05 0.05 0.055 1.0</color>
+            </diffuse>
+            <specular>
+              <color>0.4 0.4 0.4 1.0</color>
+            </specular>
+            <shininess>
+              <float>40.0</float>
+            </shininess>
+            <reflective>
+              <color>0.0 0.0 0.0 1.0</color>
+            </reflective>
+            <reflectivity>
+              <float>0.0</float>
+            </reflectivity>
+            <transparent>
+              <color>0.0 0.0 0.0 1.0</color>
+            </transparent>
+            <transparency>
+              <float>1.0</float>
+            </transparency>
+          </phong>
+        </technique>
+        <extra>
+          <technique profile="GOOGLEEARTH">
+            <double_sided>0</double_sided>
+          </technique>
+        </extra>
+      </profile_COMMON>
+    </effect>
+    <effect id="e_azul" name="e_azul">
+      <profile_COMMON>
+        <technique sid="common">
+          <phong>
+            <emission>
+              <color>0.0 0.0 0.0 1.0</color>
+            </emission>
+            <ambient>
+              <color>0.12 0.32 0.7 1.0</color>
+            </ambient>
+            <diffuse>
+              <color>0.12 0.32 0.7 1.0</color>
+            </diffuse>
+            <specular>
+              <color>0.08 0.08 0.08 1.0</color>
+            </specular>
+            <shininess>
+              <float>40.0</float>
+            </shininess>
+            <reflective>
+              <color>0.0 0.0 0.0 1.0</color>
+            </reflective>
+            <reflectivity>
+              <float>0.0</float>
+            </reflectivity>
+            <transparent>
+              <color>0.0 0.0 0.0 1.0</color>
+            </transparent>
+            <transparency>
+              <float>1.0</float>
+            </transparency>
+          </phong>
+        </technique>
+        <extra>
+          <technique profile="GOOGLEEARTH">
+            <double_sided>0</double_sided>
+          </technique>
+        </extra>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="g_gris" name="gris">
+      <mesh>
+        <source id="gris_v">
+          <float_array count="216" id="gris_v-array">-0.115 -0.165 0.016 -0.115 0.165 0.016 -0.115 -0.165 0 -0.115 -0.165 0 -0.115 0.165 0.016 -0.115 0.165 0 0.115 -0.165 0 -0.115 -0.165 0.016 -0.115 -0.165 0 0.115 -0.165 0.016 -0.115 -0.165 0.016 0.115 -0.165 0 -0.115 0.165 0.016 0.115 0.165 0.016 -0.115 0.165 0 -0.115 0.165 0 0.115 0.165 0.016 0.115 0.165 0 0.115 0.165 0 0.115 -0.165 0.016 0.115 -0.165 0 0.115 0.165 0.016 0.115 -0.165 0.016 0.115 0.165 0 -0.115 0.165 0 0.115 -0.165 0 -0.115 -0.165 0 0.115 0.165 0 0.115 -0.165 0 -0.115 0.165 0 -0.115 -0.165 0.016 0.115 0.165 0.016 -0.115 0.165 0.016 0.115 -0.165 0.016 0.115 0.165 0.016 -0.115 -0.165 0.016 -0.1111787 -0.165 0.01718208 -0.1838358 -0.165 0.2249919 -0.1188213 -0.165 0.01481792 -0.1761931 -0.165 0.2273561 -0.1838358 -0.165 0.2249919 -0.1111787 -0.165 0.01718208 -0.1188213 0.165 0.01481792 -0.1111787 -0.165 0.01718208 -0.1188213 -0.165 0.01481792 -0.1111787 0.165 0.01718208 -0.1111787 -0.165 0.01718208 -0.1188213 0.165 0.01481792 -0.1838358 -0.165 0.2249919 -0.1761931 0.165 0.2273561 -0.1838358 0.165 0.2249919 -0.1761931 -0.165 0.2273561 -0.1761931 0.165 0.2273561 -0.1838358 -0.165 0.2249919 -0.1838358 0.165 0.2249919 -0.1761931 0.165 0.2273561 -0.1188213 0.165 0.01481792 -0.1188213 0.165 0.01481792 -0.1761931 0.165 0.2273561 -0.1111787 0.165 0.01718208 -0.1838358 -0.165 0.2249919 -0.1838358 0.165 0.2249919 -0.1188213 -0.165 0.01481792 -0.1188213 -0.165 0.01481792 -0.1838358 0.165 0.2249919 -0.1188213 0.165 0.01481792 -0.1111787 0.165 0.01718208 -0.1761931 -0.165 0.2273561 -0.1111787 -0.165 0.01718208 -0.1761931 0.165 0.2273561 -0.1761931 -0.165 0.2273561 -0.1111787 0.165 0.01718208</float_array>
+          <technique_common>
+            <accessor count="72" source="#gris_v-array" stride="3">
+              <param type="float" name="X"/>
+              <param type="float" name="Y"/>
+              <param type="float" name="Z"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="gris_n">
+          <float_array count="216" id="gris_n-array">-1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0.2955202 0 -0.9553365 0.2955202 0 -0.9553365 0.2955202 0 -0.9553365 0.2955202 0 -0.9553365 0.2955202 0 -0.9553365 0.2955202 0 -0.9553365 -0.2955202 0 0.9553365 -0.2955202 0 0.9553365 -0.2955202 0 0.9553365 -0.2955202 0 0.9553365 -0.2955202 0 0.9553365 -0.2955202 0 0.9553365 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 -0.9553365 0 -0.2955202 -0.9553365 0 -0.2955202 -0.9553365 0 -0.2955202 -0.9553365 0 -0.2955202 -0.9553365 0 -0.2955202 -0.9553365 0 -0.2955202 0.9553365 0 0.2955202 0.9553365 0 0.2955202 0.9553365 0 0.2955202 0.9553365 0 0.2955202 0.9553365 0 0.2955202 0.9553365 0 0.2955202</float_array>
+          <technique_common>
+            <accessor count="72" source="#gris_n-array" stride="3">
+              <param type="float" name="X"/>
+              <param type="float" name="Y"/>
+              <param type="float" name="Z"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="gris_u">
+          <float_array count="144" id="gris_u-array">-0.165 0.016 0.165 0.016 -0.165 0 -0.165 0 0.165 0.016 0.165 0 0.115 0 -0.115 0.016 -0.115 0 0.115 0.016 -0.115 0.016 0.115 0 -0.115 0.016 0.115 0.016 -0.115 0 -0.115 0 0.115 0.016 0.115 0 0.165 0 -0.165 0.016 -0.165 0 0.165 0.016 -0.165 0.016 0.165 0 -0.115 0.165 0.115 -0.165 -0.115 -0.165 0.115 0.165 0.115 -0.165 -0.115 0.165 -0.115 -0.165 0.115 0.165 -0.115 0.165 0.115 -0.165 0.115 0.165 -0.115 -0.165 -0.1111787 0.01718208 -0.1838358 0.2249919 -0.1188213 0.01481792 -0.1761931 0.2273561 -0.1838358 0.2249919 -0.1111787 0.01718208 -0.1188213 0.165 -0.1111787 -0.165 -0.1188213 -0.165 -0.1111787 0.165 -0.1111787 -0.165 -0.1188213 0.165 -0.1838358 -0.165 -0.1761931 0.165 -0.1838358 0.165 -0.1761931 -0.165 -0.1761931 0.165 -0.1838358 -0.165 -0.1838358 0.2249919 -0.1761931 0.2273561 -0.1188213 0.01481792 -0.1188213 0.01481792 -0.1761931 0.2273561 -0.1111787 0.01718208 -0.165 0.2249919 0.165 0.2249919 -0.165 0.01481792 -0.165 0.01481792 0.165 0.2249919 0.165 0.01481792 0.165 0.01718208 -0.165 0.2273561 -0.165 0.01718208 0.165 0.2273561 -0.165 0.2273561 0.165 0.01718208</float_array>
+          <technique_common>
+            <accessor count="72" source="#gris_u-array" stride="2">
+              <param type="float" name="S"/>
+              <param type="float" name="T"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="gris_v-vertices">
+          <input semantic="POSITION" source="#gris_v"/>
+        </vertices>
+        <triangles count="24" material="r_gris">
+          <input offset="0" semantic="VERTEX" source="#gris_v-vertices"/>
+          <input offset="1" semantic="NORMAL" source="#gris_n"/>
+          <input offset="2" semantic="TEXCOORD" source="#gris_u" set="0"/>
+          <p>0 0 0 1 1 1 2 2 2 3 3 3 4 4 4 5 5 5 6 6 6 7 7 7 8 8 8 9 9 9 10 10 10 11 11 11 12 12 12 13 13 13 14 14 14 15 15 15 16 16 16 17 17 17 18 18 18 19 19 19 20 20 20 21 21 21 22 22 22 23 23 23 24 24 24 25 25 25 26 26 26 27 27 27 28 28 28 29 29 29 30 30 30 31 31 31 32 32 32 33 33 33 34 34 34 35 35 35 36 36 36 37 37 37 38 38 38 39 39 39 40 40 40 41 41 41 42 42 42 43 43 43 44 44 44 45 45 45 46 46 46 47 47 47 48 48 48 49 49 49 50 50 50 51 51 51 52 52 52 53 53 53 54 54 54 55 55 55 56 56 56 57 57 57 58 58 58 59 59 59 60 60 60 61 61 61 62 62 62 63 63 63 64 64 64 65 65 65 66 66 66 67 67 67 68 68 68 69 69 69 70 70 70 71 71 71</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="g_negro" name="negro">
+      <mesh>
+        <source id="negro_v">
+          <float_array count="108" id="negro_v-array">-0.05 -0.145 0.018 -0.05 0.145 0.018 -0.05 -0.145 0.016 -0.05 -0.145 0.016 -0.05 0.145 0.018 -0.05 0.145 0.016 0.07 -0.145 0.016 -0.05 -0.145 0.018 -0.05 -0.145 0.016 0.07 -0.145 0.018 -0.05 -0.145 0.018 0.07 -0.145 0.016 -0.05 0.145 0.018 0.07 0.145 0.018 -0.05 0.145 0.016 -0.05 0.145 0.016 0.07 0.145 0.018 0.07 0.145 0.016 0.07 0.145 0.016 0.07 -0.145 0.018 0.07 -0.145 0.016 0.07 0.145 0.018 0.07 -0.145 0.018 0.07 0.145 0.016 -0.05 0.145 0.016 0.07 -0.145 0.016 -0.05 -0.145 0.016 0.07 0.145 0.016 0.07 -0.145 0.016 -0.05 0.145 0.016 -0.05 -0.145 0.018 0.07 0.145 0.018 -0.05 0.145 0.018 0.07 -0.145 0.018 0.07 0.145 0.018 -0.05 -0.145 0.018</float_array>
+          <technique_common>
+            <accessor count="36" source="#negro_v-array" stride="3">
+              <param type="float" name="X"/>
+              <param type="float" name="Y"/>
+              <param type="float" name="Z"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="negro_n">
+          <float_array count="108" id="negro_n-array">-1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="36" source="#negro_n-array" stride="3">
+              <param type="float" name="X"/>
+              <param type="float" name="Y"/>
+              <param type="float" name="Z"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="negro_u">
+          <float_array count="72" id="negro_u-array">-0.145 0.018 0.145 0.018 -0.145 0.016 -0.145 0.016 0.145 0.018 0.145 0.016 0.07 0.016 -0.05 0.018 -0.05 0.016 0.07 0.018 -0.05 0.018 0.07 0.016 -0.05 0.018 0.07 0.018 -0.05 0.016 -0.05 0.016 0.07 0.018 0.07 0.016 0.145 0.016 -0.145 0.018 -0.145 0.016 0.145 0.018 -0.145 0.018 0.145 0.016 -0.05 0.145 0.07 -0.145 -0.05 -0.145 0.07 0.145 0.07 -0.145 -0.05 0.145 -0.05 -0.145 0.07 0.145 -0.05 0.145 0.07 -0.145 0.07 0.145 -0.05 -0.145</float_array>
+          <technique_common>
+            <accessor count="36" source="#negro_u-array" stride="2">
+              <param type="float" name="S"/>
+              <param type="float" name="T"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="negro_v-vertices">
+          <input semantic="POSITION" source="#negro_v"/>
+        </vertices>
+        <triangles count="12" material="r_negro">
+          <input offset="0" semantic="VERTEX" source="#negro_v-vertices"/>
+          <input offset="1" semantic="NORMAL" source="#negro_n"/>
+          <input offset="2" semantic="TEXCOORD" source="#negro_u" set="0"/>
+          <p>0 0 0 1 1 1 2 2 2 3 3 3 4 4 4 5 5 5 6 6 6 7 7 7 8 8 8 9 9 9 10 10 10 11 11 11 12 12 12 13 13 13 14 14 14 15 15 15 16 16 16 17 17 17 18 18 18 19 19 19 20 20 20 21 21 21 22 22 22 23 23 23 24 24 24 25 25 25 26 26 26 27 27 27 28 28 28 29 29 29 30 30 30 31 31 31 32 32 32 33 33 33 34 34 34 35 35 35</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="g_azul" name="azul">
+      <mesh>
+        <source id="azul_v">
+          <float_array count="108" id="azul_v-array">-0.1124499 -0.15 0.03144335 -0.1724201 -0.15 0.2117752 -0.1162713 -0.15 0.03026127 -0.1685988 -0.15 0.2129573 -0.1724201 -0.15 0.2117752 -0.1124499 -0.15 0.03144335 -0.1162713 0.15 0.03026127 -0.1124499 -0.15 0.03144335 -0.1162713 -0.15 0.03026127 -0.1124499 0.15 0.03144335 -0.1124499 -0.15 0.03144335 -0.1162713 0.15 0.03026127 -0.1724201 -0.15 0.2117752 -0.1685988 0.15 0.2129573 -0.1724201 0.15 0.2117752 -0.1685988 -0.15 0.2129573 -0.1685988 0.15 0.2129573 -0.1724201 -0.15 0.2117752 -0.1724201 0.15 0.2117752 -0.1685988 0.15 0.2129573 -0.1162713 0.15 0.03026127 -0.1162713 0.15 0.03026127 -0.1685988 0.15 0.2129573 -0.1124499 0.15 0.03144335 -0.1724201 -0.15 0.2117752 -0.1724201 0.15 0.2117752 -0.1162713 -0.15 0.03026127 -0.1162713 -0.15 0.03026127 -0.1724201 0.15 0.2117752 -0.1162713 0.15 0.03026127 -0.1124499 0.15 0.03144335 -0.1685988 -0.15 0.2129573 -0.1124499 -0.15 0.03144335 -0.1685988 0.15 0.2129573 -0.1685988 -0.15 0.2129573 -0.1124499 0.15 0.03144335</float_array>
+          <technique_common>
+            <accessor count="36" source="#azul_v-array" stride="3">
+              <param type="float" name="X"/>
+              <param type="float" name="Y"/>
+              <param type="float" name="Z"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="azul_n">
+          <float_array count="108" id="azul_n-array">0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0.2955202 0 -0.9553365 0.2955202 0 -0.9553365 0.2955202 0 -0.9553365 0.2955202 0 -0.9553365 0.2955202 0 -0.9553365 0.2955202 0 -0.9553365 -0.2955202 0 0.9553365 -0.2955202 0 0.9553365 -0.2955202 0 0.9553365 -0.2955202 0 0.9553365 -0.2955202 0 0.9553365 -0.2955202 0 0.9553365 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 -0.9553365 0 -0.2955202 -0.9553365 0 -0.2955202 -0.9553365 0 -0.2955202 -0.9553365 0 -0.2955202 -0.9553365 0 -0.2955202 -0.9553365 0 -0.2955202 0.9553365 0 0.2955202 0.9553365 0 0.2955202 0.9553365 0 0.2955202 0.9553365 0 0.2955202 0.9553365 0 0.2955202 0.9553365 0 0.2955202</float_array>
+          <technique_common>
+            <accessor count="36" source="#azul_n-array" stride="3">
+              <param type="float" name="X"/>
+              <param type="float" name="Y"/>
+              <param type="float" name="Z"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="azul_u">
+          <float_array count="72" id="azul_u-array">-0.1124499 0.03144335 -0.1724201 0.2117752 -0.1162713 0.03026127 -0.1685988 0.2129573 -0.1724201 0.2117752 -0.1124499 0.03144335 -0.1162713 0.15 -0.1124499 -0.15 -0.1162713 -0.15 -0.1124499 0.15 -0.1124499 -0.15 -0.1162713 0.15 -0.1724201 -0.15 -0.1685988 0.15 -0.1724201 0.15 -0.1685988 -0.15 -0.1685988 0.15 -0.1724201 -0.15 -0.1724201 0.2117752 -0.1685988 0.2129573 -0.1162713 0.03026127 -0.1162713 0.03026127 -0.1685988 0.2129573 -0.1124499 0.03144335 -0.15 0.2117752 0.15 0.2117752 -0.15 0.03026127 -0.15 0.03026127 0.15 0.2117752 0.15 0.03026127 0.15 0.03144335 -0.15 0.2129573 -0.15 0.03144335 0.15 0.2129573 -0.15 0.2129573 0.15 0.03144335</float_array>
+          <technique_common>
+            <accessor count="36" source="#azul_u-array" stride="2">
+              <param type="float" name="S"/>
+              <param type="float" name="T"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="azul_v-vertices">
+          <input semantic="POSITION" source="#azul_v"/>
+        </vertices>
+        <triangles count="12" material="r_azul">
+          <input offset="0" semantic="VERTEX" source="#azul_v-vertices"/>
+          <input offset="1" semantic="NORMAL" source="#azul_n"/>
+          <input offset="2" semantic="TEXCOORD" source="#azul_u" set="0"/>
+          <p>0 0 0 1 1 1 2 2 2 3 3 3 4 4 4 5 5 5 6 6 6 7 7 7 8 8 8 9 9 9 10 10 10 11 11 11 12 12 12 13 13 13 14 14 14 15 15 15 16 16 16 17 17 17 18 18 18 19 19 19 20 20 20 21 21 21 22 22 22 23 23 23 24 24 24 25 25 25 26 26 26 27 27 27 28 28 28 29 29 29 30 30 30 31 31 31 32 32 32 33 33 33 34 34 34 35 35 35</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_materials>
+    <material id="m_laptop_gris" name="laptop_gris">
+      <instance_effect url="#e_gris"/>
+    </material>
+    <material id="m_laptop_negro" name="laptop_negro">
+      <instance_effect url="#e_negro"/>
+    </material>
+    <material id="m_laptop_azul" name="laptop_azul">
+      <instance_effect url="#e_azul"/>
+    </material>
+  </library_materials>
+  <library_visual_scenes>
+    <visual_scene id="s">
+      <node id="n_gris" name="n_gris">
+        <instance_geometry url="#g_gris">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="r_gris" target="#m_laptop_gris">
+                <bind_vertex_input semantic="UV" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="n_negro" name="n_negro">
+        <instance_geometry url="#g_negro">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="r_negro" target="#m_laptop_negro">
+                <bind_vertex_input semantic="UV" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="n_azul" name="n_azul">
+        <instance_geometry url="#g_azul">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="r_azul" target="#m_laptop_azul">
+                <bind_vertex_input semantic="UV" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#s"/>
+  </scene>
+</COLLADA>

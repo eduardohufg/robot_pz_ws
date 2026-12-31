@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="librero_claro">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://librero_claro/meshes/librero_claro.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>-0.0013 0.0000 0.9250 0 0 0</pose><geometry><box><size>0.2925 0.9000 1.8500</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

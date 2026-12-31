@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(robot_pz_navigation)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch config maps rviz DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/explorador.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

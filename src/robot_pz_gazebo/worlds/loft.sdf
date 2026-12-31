@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <!-- Loft de 11 x 8 m sin muros interiores salvo el baño: los espacios se distinguen por sus muebles. Origen = punto de salida del robot. Verdad de terreno: semantica/loft.yaml -->
+  <world name="loft">
+    <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+    <plugin filename="ignition-gazebo-imu-system" name="ignition::gazebo::systems::Imu"/>
+    <scene><ambient>0.7 0.7 0.7 1</ambient><background>0.75 0.82 0.9 1</background><shadows>true</shadows><grid>false</grid></scene>
+    <light type="directional" name="sol"><cast_shadows>true</cast_shadows><pose>0 0 10 0 0 0</pose><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.2 0.2 0.2 1</specular><direction>-0.25 0.2 -0.95</direction></light>
+    <light type="directional" name="relleno"><cast_shadows>false</cast_shadows><pose>0 0 9 0 0 0</pose><diffuse>0.45 0.44 0.42 1</diffuse><specular>0 0 0 1</specular><direction>0.55 -0.65 -0.45</direction></light>
+    <light type="directional" name="relleno_2"><cast_shadows>false</cast_shadows><pose>0 0 9 0 0 0</pose><diffuse>0.30 0.31 0.34 1</diffuse><specular>0 0 0 1</specular><direction>-0.7 0.5 -0.35</direction></light>
+    <model name="piso"><static>true</static><link name="l">
+      <collision name="c"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="v"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry><material><ambient>0.6 0.55 0.48 1</ambient><diffuse>0.6 0.55 0.48 1</diffuse></material></visual></link></model>
+    <model name="muros"><static>true</static><link name="l">
+        <collision name="c_muro0"><pose>0.0000 -4.0000 1.2000 0 0 0</pose><geometry><box><size>11.1200 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro0"><pose>0.0000 -4.0000 1.2000 0 0 0</pose><geometry><box><size>11.1200 0.1200 2.4000</size></box></geometry><material><ambient>0.8 0.79 0.77 1</ambient><diffuse>0.8 0.79 0.77 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo0"><pose>0.0000 -4.0000 0.0400 0 0 0</pose><geometry><box><size>11.1400 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro1"><pose>0.0000 4.0000 1.2000 0 0 0</pose><geometry><box><size>11.1200 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro1"><pose>0.0000 4.0000 1.2000 0 0 0</pose><geometry><box><size>11.1200 0.1200 2.4000</size></box></geometry><material><ambient>0.8 0.79 0.77 1</ambient><diffuse>0.8 0.79 0.77 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo1"><pose>0.0000 4.0000 0.0400 0 0 0</pose><geometry><box><size>11.1400 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro2"><pose>-5.5000 0.0000 1.2000 0 0 0</pose><geometry><box><size>0.1200 8.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro2"><pose>-5.5000 0.0000 1.2000 0 0 0</pose><geometry><box><size>0.1200 8.1200 2.4000</size></box></geometry><material><ambient>0.8 0.79 0.77 1</ambient><diffuse>0.8 0.79 0.77 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo2"><pose>-5.5000 0.0000 0.0400 0 0 0</pose><geometry><box><size>0.1400 8.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro3"><pose>5.5000 0.0000 1.2000 0 0 0</pose><geometry><box><size>0.1200 8.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro3"><pose>5.5000 0.0000 1.2000 0 0 0</pose><geometry><box><size>0.1200 8.1200 2.4000</size></box></geometry><material><ambient>0.8 0.79 0.77 1</ambient><diffuse>0.8 0.79 0.77 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo3"><pose>5.5000 0.0000 0.0400 0 0 0</pose><geometry><box><size>0.1400 8.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro4"><pose>3.3000 2.8000 1.2000 0 0 0</pose><geometry><box><size>0.1200 2.5200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro4"><pose>3.3000 2.8000 1.2000 0 0 0</pose><geometry><box><size>0.1200 2.5200 2.4000</size></box></geometry><material><ambient>0.8 0.79 0.77 1</ambient><diffuse>0.8 0.79 0.77 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo4"><pose>3.3000 2.8000 0.0400 0 0 0</pose><geometry><box><size>0.1400 2.5400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro5"><pose>3.3750 1.6000 1.2000 0 0 0</pose><geometry><box><size>0.2700 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro5"><pose>3.3750 1.6000 1.2000 0 0 0</pose><geometry><box><size>0.2700 0.1200 2.4000</size></box></geometry><material><ambient>0.8 0.79 0.77 1</ambient><diffuse>0.8 0.79 0.77 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo5"><pose>3.3750 1.6000 0.0400 0 0 0</pose><geometry><box><size>0.2900 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro6"><pose>4.9250 1.6000 1.2000 0 0 0</pose><geometry><box><size>1.2700 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro6"><pose>4.9250 1.6000 1.2000 0 0 0</pose><geometry><box><size>1.2700 0.1200 2.4000</size></box></geometry><material><ambient>0.8 0.79 0.77 1</ambient><diffuse>0.8 0.79 0.77 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo6"><pose>4.9250 1.6000 0.0400 0 0 0</pose><geometry><box><size>1.2900 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_dintel0"><pose>3.9000 1.6000 2.2250 0 0 0</pose><geometry><box><size>0.9000 0.1200 0.3500</size></box></geometry></collision>
+        <visual name="v_dintel0"><pose>3.9000 1.6000 2.2250 0 0 0</pose><geometry><box><size>0.9000 0.1200 0.3500</size></box></geometry><material><ambient>0.8 0.79 0.77 1</ambient><diffuse>0.8 0.79 0.77 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link></model>
+    <include><uri>model://piso_loft</uri><name>piso_casa</name><pose>0 0 0.001 0 0 0</pose></include>
+    <include><uri>model://refrigerador_acero</uri><name>refrigerador_1</name><pose>-4.950 3.570 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://gabinete_nogal</uri><name>gabinete_de_cocina_1</name><pose>-3.800 3.640 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://tarja_nogal</uri><name>gabinete_de_cocina_2</name><pose>-2.580 3.640 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://estufa</uri><name>estufa_1</name><pose>-1.570 3.630 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://alacena_nogal</uri><name>alacena_1</name><pose>-3.800 3.770 1.4540 0 0 -1.5708</pose></include>
+    <include><uri>model://alacena_nogal</uri><name>alacena_2</name><pose>-2.580 3.770 1.4540 0 0 -1.5708</pose></include>
+    <include><uri>model://campana</uri><name>campana_de_cocina_1</name><pose>-1.570 3.740 1.5540 0 0 -1.5708</pose></include>
+    <include><uri>model://isla_cocina</uri><name>isla_de_cocina_1</name><pose>-3.100 2.050 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://microondas</uri><name>microondas_1</name><pose>-3.800 3.700 0.9040 0 0 -1.5708</pose></include>
+    <include><uri>model://banco_alto</uri><name>banco_1</name><pose>-3.750 1.320 0.0020 0 0 1.5708</pose></include>
+    <include><uri>model://banco_alto</uri><name>banco_2</name><pose>-3.100 1.320 0.0020 0 0 1.5708</pose></include>
+    <include><uri>model://banco_alto</uri><name>banco_3</name><pose>-2.450 1.320 0.0020 0 0 1.5708</pose></include>
+    <include><uri>model://mesa_comedor_oscura</uri><name>mesa_de_comedor_1</name><pose>1.250 2.550 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://silla_blanca</uri><name>silla_1</name><pose>0.620 2.100 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://silla_blanca</uri><name>silla_2</name><pose>0.620 3.000 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://silla_blanca</uri><name>silla_3</name><pose>1.880 2.100 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://silla_blanca</uri><name>silla_4</name><pose>1.880 3.000 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://florero</uri><name>florero_1</name><pose>1.250 2.550 0.8040 0 0 0.0000</pose></include>
+    <include><uri>model://cuadro_2</uri><name>cuadro_1</name><pose>1.250 3.930 1.3540 0 0 -1.5708</pose></include>
+    <include><uri>model://sofa_rojo</uri><name>sofa_1</name><pose>-3.200 -0.950 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://tapete_persa</uri><name>tapete_1</name><pose>-3.200 -2.250 0.0025 0 0 1.5708</pose></include>
+    <include><uri>model://mesa_centro_redonda</uri><name>mesa_de_centro_1</name><pose>-3.200 -2.200 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://mueble_tv_largo</uri><name>mueble_de_tv_1</name><pose>-3.200 -3.620 0.0020 0 0 1.5708</pose></include>
+    <include><uri>model://television</uri><name>television_1</name><pose>-3.200 -3.660 0.5140 0 0 1.5708</pose></include>
+    <include><uri>model://sillon_gris</uri><name>sillon_1</name><pose>-5.000 -2.200 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://sillon_mostaza</uri><name>sillon_2</name><pose>-1.350 -2.350 0.0020 0 0 2.8798</pose></include>
+    <include><uri>model://planta_grande</uri><name>planta_1</name><pose>-5.100 -0.100 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://planta_mediana</uri><name>planta_2</name><pose>-0.950 -3.600 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://lampara_pie</uri><name>lampara_1</name><pose>-4.750 -0.950 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://librero_claro</uri><name>librero_1</name><pose>1.040 -3.470 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://librero_oscuro</uri><name>librero_2</name><pose>1.040 -2.550 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://cama_matrimonial</uri><name>cama_1</name><pose>4.400 -2.750 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://buro_madera</uri><name>buro_1</name><pose>5.230 -1.350 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://ropero_oscuro</uri><name>ropero_1</name><pose>2.000 -3.630 0.0020 0 0 1.5708</pose></include>
+    <include><uri>model://lampara_pie</uri><name>lampara_2</name><pose>5.200 -0.800 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://cuadro_1</uri><name>cuadro_2</name><pose>5.430 -2.750 1.4540 0 0 3.1416</pose></include>
+    <include><uri>model://banco_pesas</uri><name>banco_de_pesas_1</name><pose>4.850 0.750 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://pelota</uri><name>pelota_1</name><pose>2.600 0.100 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://wc</uri><name>inodoro_1</name><pose>5.030 2.350 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://lavabo</uri><name>lavabo_1</name><pose>3.600 2.950 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://tina</uri><name>tina_1</name><pose>4.620 3.570 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://ventana</uri><name>ventana_1</name><pose>5.440 2.900 1.2040 0 0 3.1416</pose></include>
+  </world>
+</sdf>

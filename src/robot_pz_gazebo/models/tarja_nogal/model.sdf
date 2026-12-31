@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="tarja_nogal">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://tarja_nogal/meshes/tarja_nogal.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0.0115 0.0000 0.5860 0 0 0</pose><geometry><box><size>0.6230 1.2000 1.1720</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

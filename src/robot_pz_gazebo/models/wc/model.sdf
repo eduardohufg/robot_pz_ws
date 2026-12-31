@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="wc">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://wc/meshes/wc.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0.0200 0.0000 0.2100 0 0 0</pose><geometry><box><size>0.6200 0.3800 0.4200</size></box></geometry></collision>
+      <collision name="c1"><pose>-0.2600 0.0000 0.5900 0 0 0</pose><geometry><box><size>0.2100 0.4200 0.4200</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

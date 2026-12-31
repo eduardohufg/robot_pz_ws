@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="tapete_persa">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://tapete_persa/meshes/tapete_persa.dae</uri></mesh></geometry></visual>
+    </link>
+  </model>
+</sdf>

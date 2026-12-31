@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="tina">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://tina/meshes/tina.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0.0000 0.0000 0.3570 0 0 0</pose><geometry><box><size>0.7600 1.6000 0.7140</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

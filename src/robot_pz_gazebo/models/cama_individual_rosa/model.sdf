@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="cama_individual_rosa">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://cama_individual_rosa/meshes/cama_individual_rosa.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>-0.0125 0.0000 0.4750 0 0 0</pose><geometry><box><size>1.9650 1.0000 0.9500</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="planta_mediana">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://planta_mediana/meshes/planta_mediana.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0.0000 0.0000 0.1700 0 0 0</pose><geometry><box><size>0.3400 0.3400 0.3400</size></box></geometry></collision>
+      <collision name="c1"><pose>0.0000 0.0000 0.5650 0 0 0</pose><geometry><box><size>0.0500 0.0500 0.4500</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

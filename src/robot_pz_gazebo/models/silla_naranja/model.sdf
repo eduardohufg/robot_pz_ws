@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="silla_naranja">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://silla_naranja/meshes/silla_naranja.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0.0000 0.0000 0.2350 0 0 0</pose><geometry><box><size>0.4200 0.4200 0.4700</size></box></geometry></collision>
+      <collision name="c1"><pose>-0.1900 0.0000 0.6850 0 0 0</pose><geometry><box><size>0.0400 0.4200 0.4300</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

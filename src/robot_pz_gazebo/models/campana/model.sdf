@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="campana">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><pose>0 0 0 0 0 0.000000</pose><geometry><mesh><uri>model://campana/meshes/campana.dae</uri><scale>0.62 0.62 0.62</scale></mesh></geometry></visual>
+    </link>
+  </model>
+</sdf>

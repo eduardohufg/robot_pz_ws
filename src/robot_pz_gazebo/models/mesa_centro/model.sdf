@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="mesa_centro">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://mesa_centro/meshes/mesa_centro.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0.0015 0.0000 0.1775 0 0 0</pose><geometry><box><size>0.6830 1.2800 0.3550</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

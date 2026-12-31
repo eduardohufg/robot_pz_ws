@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="alacena_nogal">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://alacena_nogal/meshes/alacena_nogal.dae</uri></mesh></geometry></visual>
+    </link>
+  </model>
+</sdf>

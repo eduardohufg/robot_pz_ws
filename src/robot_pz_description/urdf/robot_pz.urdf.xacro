@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+<!-- Robot diferencial PZ: 2 ruedas motrices al frente + rueda loca de bola atrás.
+     Geometría tomada de main_pz.STEP. Ejes REP-103: x al frente, y a la izquierda, z arriba.
+     base_footprint: en el piso, bajo el punto medio del eje de las ruedas.
+     base_link:      en el eje de las ruedas. -->
+<robot name="robot_pz" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="sim" default="true"/>
+  <xacro:arg name="masa_total" default="2.5"/>
+  <xacro:arg name="inclinacion_camara" default="0"/>   <!-- grados; positivo = hacia arriba -->
+  <xacro:arg name="controladores" default="$(find robot_pz_gazebo)/config/controladores.yaml"/>
+
+  <!-- ===== Medidas del CAD (m) ===== -->
+  <xacro:property name="radio_rueda"   value="0.0563"/>
+  <xacro:property name="ancho_rueda"   value="0.005"/>
+  <xacro:property name="separacion"    value="0.1804"/>
+  <xacro:property name="radio_bola"    value="0.0075"/>
+
+  <!-- ===== Motor ===== -->
+  <xacro:property name="rpm_max"       value="330"/>
+  <xacro:property name="vel_max"       value="${rpm_max*2*pi/60}"/>   <!-- 34.56 rad/s -->
+  <xacro:property name="par_max"       value="0.30"/>                  <!-- N·m, SUPUESTO: cambia por el de tu motor -->
+
+  <!-- ===== Masas (kg) ===== -->
+  <xacro:property name="masa_total"    value="$(arg masa_total)"/>
+  <xacro:property name="m_rueda"       value="0.0579"/>
+  <xacro:property name="m_lidar"       value="0.047"/>
+  <xacro:property name="m_cam"         value="0.003"/>
+  <xacro:property name="m_imu"         value="0.003"/>
+  <xacro:property name="m_bola"        value="0.012"/>
+  <xacro:property name="m_base"        value="${masa_total - 2*m_rueda - m_lidar - m_cam - m_imu - m_bola}"/>
+
+  <xacro:macro name="caja" params="m x y z">
+    <inertial><mass value="${m}"/>
+      <inertia ixx="${m*(y*y+z*z)/12}" ixy="0" ixz="0" iyy="${m*(x*x+z*z)/12}" iyz="0" izz="${m*(x*x+y*y)/12}"/></inertial>
+  </xacro:macro>
+  <xacro:macro name="malla" params="archivo">
+    <visual><geometry><mesh filename="file://$(find robot_pz_description)/meshes/${archivo}"/></geometry></visual>
+  </xacro:macro>
+  <xacro:macro name="col_caja" params="nombre x0 x1 y z0 z1">
+    <collision name="${nombre}"><origin xyz="${(x0+x1)/2} 0 ${(z0+z1)/2}"/>
+      <geometry><box size="${x1-x0} ${y} ${z1-z0}"/></geometry></collision>
+  </xacro:macro>
+
+  <!-- ===== Base ===== -->
+  <link name="base_footprint"/>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/><child link="base_link"/><origin xyz="0 0 ${radio_rueda}"/>
+  </joint>
+  <link name="base_link">
+    <xacro:malla archivo="base.dae"/>
+    <!-- Colisiones simplificadas: chasis (3 tramos), Jetson + placa superior -->
+    <xacro:col_caja nombre="chasis_frente" x0="-0.0300" x1="0.0347" y="0.160" z0="-0.029" z1="0.029"/>
+    <xacro:col_caja nombre="chasis_medio"  x0="-0.0960" x1="-0.0300" y="0.158" z0="-0.029" z1="0.029"/>
+    <xacro:col_caja nombre="chasis_atras"  x0="-0.1655" x1="-0.0960" y="0.126" z0="-0.029" z1="0.029"/>
+    <xacro:col_caja nombre="superior"      x0="-0.0705" x1="0.0205" y="0.140" z0="0.029" z1="0.089"/>
+    <inertial>
+      <origin xyz="-0.05529 -0.00030 0.01004"/>
+      <mass value="${m_base}"/>
+      <!-- Inercia por kg calculada de los sólidos del CAD, escalada a la masa real -->
+      <inertia ixx="${m_base*2.302485e-03}" ixy="${m_base*-5.670333e-07}" ixz="${m_base*-5.759831e-04}"
+               iyy="${m_base*4.003112e-03}" iyz="${m_base*3.346915e-06}" izz="${m_base*4.251016e-03}"/>
+    </inertial>
+  </link>
+
+  <!-- ===== Ruedas motrices ===== -->
+  <xacro:macro name="rueda" params="lado s">
+    <link name="rueda_${lado}">
+      <visual><origin rpy="0 0 ${0 if s>0 else pi}"/>
+        <geometry><mesh filename="file://$(find robot_pz_description)/meshes/rueda.dae"/></geometry></visual>
+      <collision><origin rpy="${pi/2} 0 0"/><geometry><cylinder radius="${radio_rueda}" length="${ancho_rueda}"/></geometry></collision>
+      <inertial><mass value="${m_rueda}"/>
+        <inertia ixx="4.3106e-05" ixy="0" ixz="0" iyy="8.5812e-05" iyz="0" izz="4.3106e-05"/></inertial>
+    </link>
+    <joint name="rueda_${lado}_joint" type="continuous">
+      <parent link="base_link"/><child link="rueda_${lado}"/>
+      <origin xyz="0 ${s*separacion/2} 0"/><axis xyz="0 1 0"/>
+      <limit effort="${par_max}" velocity="${vel_max}"/>
+      <dynamics damping="0.0005" friction="0.002"/>
+    </joint>
+    <gazebo reference="rueda_${lado}"><mu1>1.0</mu1><mu2>1.0</mu2><kp>1e6</kp><kd>100</kd><minDepth>0.0001</minDepth></gazebo>
+  </xacro:macro>
+  <xacro:rueda lado="izquierda" s="1"/>
+  <xacro:rueda lado="derecha" s="-1"/>
+
+  <!-- ===== Rueda loca (bola): se modela como esfera casi sin fricción ===== -->
+  <link name="rueda_loca">
+    <collision><geometry><sphere radius="${radio_bola}"/></geometry></collision>
+    <inertial><mass value="${m_bola}"/><inertia ixx="2.7e-6" ixy="0" ixz="0" iyy="2.7e-6" iyz="0" izz="2.7e-6"/></inertial>
+  </link>
+  <joint name="rueda_loca_joint" type="fixed">
+    <parent link="base_link"/><child link="rueda_loca"/>
+    <!-- En el CAD la bola queda 0.5 mm más abajo que las ruedas; aquí se nivela con el piso -->
+    <origin xyz="-0.15833 0 ${-radio_rueda+radio_bola}"/>
+  </joint>
+  <gazebo reference="rueda_loca_joint"><preserveFixedJoint>true</preserveFixedJoint><disableFixedJointLumping>true</disableFixedJointLumping></gazebo>
+  <gazebo reference="rueda_loca"><mu1>0.02</mu1><mu2>0.02</mu2><kp>1e6</kp><kd>100</kd><minDepth>0.0001</minDepth></gazebo>
+
+  <!-- ===== LiDAR LDROBOT STL-19P (D500), en su posición del CAD ===== -->
+  <link name="lidar_link">
+    <xacro:malla archivo="lidar.dae"/>
+    <collision><origin xyz="0 0 -0.0097"/><geometry><cylinder radius="0.0195" length="0.035"/></geometry></collision>
+    <xacro:caja m="${m_lidar}" x="0.0386" y="0.0386" z="0.035"/>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/><child link="lidar_link"/>
+    <origin xyz="-0.03032 0.00430 0.11620"/>
+  </joint>
+
+  <!-- ===== Cámara Raspberry Pi v2 (IMX219), AÑADIDA: atornilla en los 2 barrenos frontales de la placa "top" ===== -->
+  <link name="camera_link">
+    <xacro:malla archivo="camara.dae"/>
+    <collision><origin xyz="-0.003 0 0.0026"/><geometry><box size="0.006 0.025 0.024"/></geometry></collision>
+    <xacro:caja m="${m_cam}" x="0.009" y="0.025" z="0.024"/>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/><child link="camera_link"/>
+    <origin xyz="0.04368 0 0.05050" rpy="0 ${-radians($(arg inclinacion_camara))} 0"/>
+  </joint>
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/><child link="camera_optical_frame"/><origin rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+
+  <!-- ===== IMU 6 ejes, AÑADIDA: sobre la placa inferior, en el centro de giro del robot ===== -->
+  <link name="imu_link">
+    <xacro:malla archivo="imu.dae"/>
+    <xacro:caja m="${m_imu}" x="0.021" y="0.016" z="0.003"/>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/><child link="imu_link"/><origin xyz="0 0 -0.01900"/>
+  </joint>
+
+  <xacro:if value="$(arg sim)"><xacro:include filename="$(find robot_pz_description)/urdf/gazebo.xacro"/></xacro:if>
+</robot>

@@ -1,0 +1,152 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <!-- Casa de 13 x 9 m: ocho espacios conectados por un pasillo. Origen = punto de salida del robot. Verdad de terreno: semantica/casa_familiar.yaml -->
+  <world name="casa_familiar">
+    <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+    <plugin filename="ignition-gazebo-imu-system" name="ignition::gazebo::systems::Imu"/>
+    <scene><ambient>0.7 0.7 0.7 1</ambient><background>0.75 0.82 0.9 1</background><shadows>true</shadows><grid>false</grid></scene>
+    <light type="directional" name="sol"><cast_shadows>true</cast_shadows><pose>0 0 10 0 0 0</pose><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.2 0.2 0.2 1</specular><direction>-0.25 0.2 -0.95</direction></light>
+    <light type="directional" name="relleno"><cast_shadows>false</cast_shadows><pose>0 0 9 0 0 0</pose><diffuse>0.45 0.44 0.42 1</diffuse><specular>0 0 0 1</specular><direction>0.55 -0.65 -0.45</direction></light>
+    <light type="directional" name="relleno_2"><cast_shadows>false</cast_shadows><pose>0 0 9 0 0 0</pose><diffuse>0.30 0.31 0.34 1</diffuse><specular>0 0 0 1</specular><direction>-0.7 0.5 -0.35</direction></light>
+    <model name="piso"><static>true</static><link name="l">
+      <collision name="c"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="v"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry><material><ambient>0.6 0.55 0.48 1</ambient><diffuse>0.6 0.55 0.48 1</diffuse></material></visual></link></model>
+    <model name="muros"><static>true</static><link name="l">
+        <collision name="c_muro0"><pose>0.0000 -4.5000 1.2000 0 0 0</pose><geometry><box><size>13.1200 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro0"><pose>0.0000 -4.5000 1.2000 0 0 0</pose><geometry><box><size>13.1200 0.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo0"><pose>0.0000 -4.5000 0.0400 0 0 0</pose><geometry><box><size>13.1400 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro1"><pose>0.0000 4.5000 1.2000 0 0 0</pose><geometry><box><size>13.1200 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro1"><pose>0.0000 4.5000 1.2000 0 0 0</pose><geometry><box><size>13.1200 0.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo1"><pose>0.0000 4.5000 0.0400 0 0 0</pose><geometry><box><size>13.1400 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro2"><pose>-6.5000 0.0000 1.2000 0 0 0</pose><geometry><box><size>0.1200 9.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro2"><pose>-6.5000 0.0000 1.2000 0 0 0</pose><geometry><box><size>0.1200 9.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo2"><pose>-6.5000 0.0000 0.0400 0 0 0</pose><geometry><box><size>0.1400 9.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro3"><pose>6.5000 0.0000 1.2000 0 0 0</pose><geometry><box><size>0.1200 9.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro3"><pose>6.5000 0.0000 1.2000 0 0 0</pose><geometry><box><size>0.1200 9.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo3"><pose>6.5000 0.0000 0.0400 0 0 0</pose><geometry><box><size>0.1400 9.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro4"><pose>-5.5500 -0.7000 1.2000 0 0 0</pose><geometry><box><size>2.0200 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro4"><pose>-5.5500 -0.7000 1.2000 0 0 0</pose><geometry><box><size>2.0200 0.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo4"><pose>-5.5500 -0.7000 0.0400 0 0 0</pose><geometry><box><size>2.0400 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro5"><pose>-1.3500 -0.7000 1.2000 0 0 0</pose><geometry><box><size>3.0200 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro5"><pose>-1.3500 -0.7000 1.2000 0 0 0</pose><geometry><box><size>3.0200 0.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo5"><pose>-1.3500 -0.7000 0.0400 0 0 0</pose><geometry><box><size>3.0400 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro6"><pose>2.2500 -0.7000 1.2000 0 0 0</pose><geometry><box><size>2.2200 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro6"><pose>2.2500 -0.7000 1.2000 0 0 0</pose><geometry><box><size>2.2200 0.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo6"><pose>2.2500 -0.7000 0.0400 0 0 0</pose><geometry><box><size>2.2400 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro7"><pose>5.4000 -0.7000 1.2000 0 0 0</pose><geometry><box><size>2.3200 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro7"><pose>5.4000 -0.7000 1.2000 0 0 0</pose><geometry><box><size>2.3200 0.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo7"><pose>5.4000 -0.7000 0.0400 0 0 0</pose><geometry><box><size>2.3400 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro8"><pose>-1.3000 -3.8500 1.2000 0 0 0</pose><geometry><box><size>0.1200 1.4200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro8"><pose>-1.3000 -3.8500 1.2000 0 0 0</pose><geometry><box><size>0.1200 1.4200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo8"><pose>-1.3000 -3.8500 0.0400 0 0 0</pose><geometry><box><size>0.1400 1.4400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro9"><pose>-1.3000 -1.2000 1.2000 0 0 0</pose><geometry><box><size>0.1200 1.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro9"><pose>-1.3000 -1.2000 1.2000 0 0 0</pose><geometry><box><size>0.1200 1.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo9"><pose>-1.3000 -1.2000 0.0400 0 0 0</pose><geometry><box><size>0.1400 1.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro10"><pose>2.4000 -3.7500 1.2000 0 0 0</pose><geometry><box><size>0.1200 1.6200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro10"><pose>2.4000 -3.7500 1.2000 0 0 0</pose><geometry><box><size>0.1200 1.6200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo10"><pose>2.4000 -3.7500 0.0400 0 0 0</pose><geometry><box><size>0.1400 1.6400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro11"><pose>2.4000 -1.2750 1.2000 0 0 0</pose><geometry><box><size>0.1200 1.2700 2.4000</size></box></geometry></collision>
+        <visual name="v_muro11"><pose>2.4000 -1.2750 1.2000 0 0 0</pose><geometry><box><size>0.1200 1.2700 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo11"><pose>2.4000 -1.2750 0.0400 0 0 0</pose><geometry><box><size>0.1400 1.2900 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro12"><pose>-5.0500 0.7000 1.2000 0 0 0</pose><geometry><box><size>3.0200 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro12"><pose>-5.0500 0.7000 1.2000 0 0 0</pose><geometry><box><size>3.0200 0.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo12"><pose>-5.0500 0.7000 0.0400 0 0 0</pose><geometry><box><size>3.0400 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro13"><pose>-2.1250 0.7000 1.2000 0 0 0</pose><geometry><box><size>1.0700 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro13"><pose>-2.1250 0.7000 1.2000 0 0 0</pose><geometry><box><size>1.0700 0.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo13"><pose>-2.1250 0.7000 0.0400 0 0 0</pose><geometry><box><size>1.0900 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro14"><pose>-0.1250 0.7000 1.2000 0 0 0</pose><geometry><box><size>1.3700 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro14"><pose>-0.1250 0.7000 1.2000 0 0 0</pose><geometry><box><size>1.3700 0.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo14"><pose>-0.1250 0.7000 0.0400 0 0 0</pose><geometry><box><size>1.3900 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro15"><pose>2.5750 0.7000 1.2000 0 0 0</pose><geometry><box><size>2.3700 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro15"><pose>2.5750 0.7000 1.2000 0 0 0</pose><geometry><box><size>2.3700 0.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo15"><pose>2.5750 0.7000 0.0400 0 0 0</pose><geometry><box><size>2.3900 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro16"><pose>5.5750 0.7000 1.2000 0 0 0</pose><geometry><box><size>1.9700 0.1200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro16"><pose>5.5750 0.7000 1.2000 0 0 0</pose><geometry><box><size>1.9700 0.1200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo16"><pose>5.5750 0.7000 0.0400 0 0 0</pose><geometry><box><size>1.9900 0.1400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro17"><pose>-2.3000 2.6000 1.2000 0 0 0</pose><geometry><box><size>0.1200 3.9200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro17"><pose>-2.3000 2.6000 1.2000 0 0 0</pose><geometry><box><size>0.1200 3.9200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo17"><pose>-2.3000 2.6000 0.0400 0 0 0</pose><geometry><box><size>0.1400 3.9400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro18"><pose>-0.1000 2.6000 1.2000 0 0 0</pose><geometry><box><size>0.1200 3.9200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro18"><pose>-0.1000 2.6000 1.2000 0 0 0</pose><geometry><box><size>0.1200 3.9200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo18"><pose>-0.1000 2.6000 0.0400 0 0 0</pose><geometry><box><size>0.1400 3.9400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_muro19"><pose>3.1000 2.6000 1.2000 0 0 0</pose><geometry><box><size>0.1200 3.9200 2.4000</size></box></geometry></collision>
+        <visual name="v_muro19"><pose>3.1000 2.6000 1.2000 0 0 0</pose><geometry><box><size>0.1200 3.9200 2.4000</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="v_zoclo19"><pose>3.1000 2.6000 0.0400 0 0 0</pose><geometry><box><size>0.1400 3.9400 0.0800</size></box></geometry><material><ambient>0.97 0.97 0.96 1</ambient><diffuse>0.97 0.97 0.96 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_dintel0"><pose>0.6500 -0.7000 2.2250 0 0 0</pose><geometry><box><size>1.1000 0.1200 0.3500</size></box></geometry></collision>
+        <visual name="v_dintel0"><pose>0.6500 -0.7000 2.2250 0 0 0</pose><geometry><box><size>1.1000 0.1200 0.3500</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_dintel1"><pose>3.8000 -0.7000 2.2250 0 0 0</pose><geometry><box><size>1.0000 0.1200 0.3500</size></box></geometry></collision>
+        <visual name="v_dintel1"><pose>3.8000 -0.7000 2.2250 0 0 0</pose><geometry><box><size>1.0000 0.1200 0.3500</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_dintel2"><pose>2.4000 -2.4250 2.2250 0 0 0</pose><geometry><box><size>0.1200 1.1500 0.3500</size></box></geometry></collision>
+        <visual name="v_dintel2"><pose>2.4000 -2.4250 2.2250 0 0 0</pose><geometry><box><size>0.1200 1.1500 0.3500</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_dintel3"><pose>-3.1000 0.7000 2.2250 0 0 0</pose><geometry><box><size>1.0000 0.1200 0.3500</size></box></geometry></collision>
+        <visual name="v_dintel3"><pose>-3.1000 0.7000 2.2250 0 0 0</pose><geometry><box><size>1.0000 0.1200 0.3500</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_dintel4"><pose>-1.2000 0.7000 2.2250 0 0 0</pose><geometry><box><size>0.9000 0.1200 0.3500</size></box></geometry></collision>
+        <visual name="v_dintel4"><pose>-1.2000 0.7000 2.2250 0 0 0</pose><geometry><box><size>0.9000 0.1200 0.3500</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_dintel5"><pose>0.9750 0.7000 2.2250 0 0 0</pose><geometry><box><size>0.9500 0.1200 0.3500</size></box></geometry></collision>
+        <visual name="v_dintel5"><pose>0.9750 0.7000 2.2250 0 0 0</pose><geometry><box><size>0.9500 0.1200 0.3500</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <collision name="c_dintel6"><pose>4.1750 0.7000 2.2250 0 0 0</pose><geometry><box><size>0.9500 0.1200 0.3500</size></box></geometry></collision>
+        <visual name="v_dintel6"><pose>4.1750 0.7000 2.2250 0 0 0</pose><geometry><box><size>0.9500 0.1200 0.3500</size></box></geometry><material><ambient>0.93 0.9 0.84 1</ambient><diffuse>0.93 0.9 0.84 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link></model>
+    <include><uri>model://piso_casa_familiar</uri><name>piso_casa</name><pose>0 0 0.001 0 0 0</pose></include>
+    <include><uri>model://sofa_l_azul</uri><name>sofa_1</name><pose>-5.220 -3.230 0.0020 0 0 1.5708</pose></include>
+    <include><uri>model://tapete_azul</uri><name>tapete_1</name><pose>-4.000 -2.300 0.0025 0 0 0.0000</pose></include>
+    <include><uri>model://mesa_centro_redonda</uri><name>mesa_de_centro_1</name><pose>-4.250 -2.450 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://mueble_tv</uri><name>mueble_de_tv_1</name><pose>-5.550 -0.980 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://television</uri><name>television_1</name><pose>-5.550 -0.950 0.4740 0 0 -1.5708</pose></include>
+    <include><uri>model://sillon_beige</uri><name>sillon_1</name><pose>-2.150 -3.750 0.0020 0 0 2.1817</pose></include>
+    <include><uri>model://librero_oscuro</uri><name>librero_1</name><pose>-1.520 -1.250 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://planta_grande</uri><name>planta_1</name><pose>-3.300 -4.030 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://cuadro_1</uri><name>cuadro_1</name><pose>-6.430 -3.200 1.3540 0 0 0.0000</pose></include>
+    <include><uri>model://mesa_comedor</uri><name>mesa_de_comedor_1</name><pose>0.500 -2.700 0.0020 0 0 1.5708</pose></include>
+    <include><uri>model://silla_azul</uri><name>silla_1</name><pose>-0.020 -3.380 0.0020 0 0 1.5708</pose></include>
+    <include><uri>model://silla_azul</uri><name>silla_2</name><pose>1.000 -3.380 0.0020 0 0 1.5708</pose></include>
+    <include><uri>model://silla_azul</uri><name>silla_3</name><pose>-0.020 -2.020 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://silla_azul</uri><name>silla_4</name><pose>1.000 -2.020 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://silla_azul</uri><name>silla_5</name><pose>-0.750 -2.700 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://comoda_nogal</uri><name>comoda_1</name><pose>1.720 -4.200 0.0020 0 0 1.5708</pose></include>
+    <include><uri>model://florero</uri><name>florero_1</name><pose>0.500 -2.700 0.8040 0 0 0.0000</pose></include>
+    <include><uri>model://cuadro_2</uri><name>cuadro_2</name><pose>0.300 -4.430 1.3540 0 0 1.5708</pose></include>
+    <include><uri>model://cocina_l</uri><name>gabinete_de_cocina_1</name><pose>5.170 -2.850 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://estufa</uri><name>estufa_1</name><pose>3.400 -4.140 0.0020 0 0 1.5708</pose></include>
+    <include><uri>model://refrigerador_blanco</uri><name>refrigerador_1</name><pose>2.870 -1.250 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://campana</uri><name>campana_de_cocina_1</name><pose>3.400 -4.250 1.5540 0 0 1.5708</pose></include>
+    <include><uri>model://mesa_desayuno</uri><name>mesa_pequena_1</name><pose>4.720 -2.200 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://silla_naranja</uri><name>silla_6</name><pose>4.020 -2.200 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://silla_naranja</uri><name>silla_7</name><pose>5.420 -2.200 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://microondas</uri><name>microondas_1</name><pose>4.350 -4.200 0.9240 0 0 1.5708</pose></include>
+    <include><uri>model://bote_basura</uri><name>bote_de_basura_1</name><pose>6.250 -0.980 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://zapatera</uri><name>zapatera_1</name><pose>-6.280 -0.050 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://planta_mediana</uri><name>planta_2</name><pose>6.080 0.270 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://cama_matrimonial_azul</uri><name>cama_1</name><pose>-4.500 3.400 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://buro_blanco</uri><name>buro_1</name><pose>-5.980 4.230 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://buro_blanco</uri><name>buro_2</name><pose>-3.020 4.230 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://ropero_oscuro</uri><name>ropero_1</name><pose>-6.130 1.350 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://lampara_pie</uri><name>lampara_1</name><pose>-6.200 2.100 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://comoda_blanca</uri><name>comoda_2</name><pose>-2.580 2.300 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://ventana</uri><name>ventana_1</name><pose>-6.430 3.400 1.0040 0 0 0.0000</pose></include>
+    <include><uri>model://tina</uri><name>tina_1</name><pose>-1.200 4.050 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://wc</uri><name>inodoro_1</name><pose>-0.520 2.950 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://lavabo</uri><name>lavabo_1</name><pose>-0.380 1.750 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://lavadora</uri><name>lavadora_1</name><pose>-1.950 2.550 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://bote_basura</uri><name>bote_de_basura_2</name><pose>-2.050 3.350 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://cama_individual_azul</uri><name>cama_2</name><pose>0.520 3.450 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://cama_individual_rosa</uri><name>cama_3</name><pose>2.480 3.450 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://buro_blanco</uri><name>buro_3</name><pose>1.500 4.230 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://tapete_rayas</uri><name>tapete_2</name><pose>1.500 2.000 0.0025 0 0 1.5708</pose></include>
+    <include><uri>model://caja_juguetes</uri><name>caja_de_juguetes_1</name><pose>2.840 1.300 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://oso_peluche</uri><name>oso_de_peluche_1</name><pose>0.180 1.750 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://pelota</uri><name>pelota_1</name><pose>1.950 1.900 0.0020 0 0 0.0000</pose></include>
+    <include><uri>model://cuadro_1</uri><name>cuadro_3</name><pose>1.500 4.430 1.3540 0 0 -1.5708</pose></include>
+    <include><uri>model://escritorio</uri><name>escritorio_1</name><pose>5.200 4.150 0.0020 0 0 -1.5708</pose></include>
+    <include><uri>model://laptop</uri><name>laptop_1</name><pose>5.200 4.200 0.7490 0 0 -1.5708</pose></include>
+    <include><uri>model://silla_oficina</uri><name>silla_de_oficina_1</name><pose>5.200 3.550 0.0020 0 0 1.5708</pose></include>
+    <include><uri>model://librero_claro</uri><name>librero_2</name><pose>6.300 2.100 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://librero_claro</uri><name>librero_3</name><pose>6.300 1.150 0.0020 0 0 3.1416</pose></include>
+    <include><uri>model://sillon_verde</uri><name>sillon_2</name><pose>3.780 3.830 0.0020 0 0 -0.7854</pose></include>
+    <include><uri>model://lampara_pie</uri><name>lampara_2</name><pose>3.350 3.050 0.0020 0 0 0.0000</pose></include>
+  </world>
+</sdf>

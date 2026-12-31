@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="refrigerador_blanco">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><pose>0 0 0 0 0 1.570796</pose><geometry><mesh><uri>model://refrigerador_blanco/meshes/refrigerador_blanco.dae</uri><scale>0.82 0.82 0.82</scale></mesh></geometry></visual>
+      <collision name="c"><pose>0 0 0 0 0 1.570796</pose><geometry><mesh><uri>model://refrigerador_blanco/meshes/refrigerador_blanco_colision.dae</uri><scale>0.82 0.82 0.82</scale></mesh></geometry></collision>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="cama_matrimonial_azul">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><pose>0 0 0 0 0 1.570796</pose><geometry><mesh><uri>model://cama_matrimonial_azul/meshes/cama_matrimonial_azul.dae</uri><scale>1.0 1.0 1.0</scale></mesh></geometry></visual>
+      <collision name="c"><pose>0 0 0 0 0 1.570796</pose><geometry><mesh><uri>model://cama_matrimonial_azul/meshes/cama_matrimonial_azul_colision.dae</uri><scale>1.0 1.0 1.0</scale></mesh></geometry></collision>
+    </link>
+  </model>
+</sdf>

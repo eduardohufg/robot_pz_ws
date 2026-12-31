@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <world name="casa">
+    <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+    <plugin filename="ignition-gazebo-imu-system" name="ignition::gazebo::systems::Imu"/>
+    <scene><ambient>0.55 0.55 0.55 1</ambient><background>0.75 0.82 0.9 1</background><shadows>true</shadows><grid>false</grid></scene>
+    <light type="directional" name="sol"><cast_shadows>true</cast_shadows><pose>0 0 10 0 0 0</pose><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.2 0.2 0.2 1</specular><direction>-0.4 0.3 -0.9</direction></light>
+    <model name="piso"><static>true</static><link name="l">
+      <collision name="c"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="v"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry><material><ambient>0.6 0.55 0.48 1</ambient><diffuse>0.6 0.55 0.48 1</diffuse></material></visual></link></model>
+    <model name="muro_1"><static>true</static><pose>0.0 3 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>8 0.1 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>8 0.1 0.6</size></box></geometry><material><ambient>0.86 0.84 0.78 1</ambient><diffuse>0.86 0.84 0.78 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="muro_2"><static>true</static><pose>0.0 -3 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>8 0.1 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>8 0.1 0.6</size></box></geometry><material><ambient>0.86 0.84 0.78 1</ambient><diffuse>0.86 0.84 0.78 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="muro_3"><static>true</static><pose>-4 0.0 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.1 6 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.1 6 0.6</size></box></geometry><material><ambient>0.86 0.84 0.78 1</ambient><diffuse>0.86 0.84 0.78 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="muro_4"><static>true</static><pose>4 0.0 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.1 6 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.1 6 0.6</size></box></geometry><material><ambient>0.86 0.84 0.78 1</ambient><diffuse>0.86 0.84 0.78 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="muro_5"><static>true</static><pose>0.9 -2.35 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.1 1.3 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.1 1.3 0.6</size></box></geometry><material><ambient>0.86 0.84 0.78 1</ambient><diffuse>0.86 0.84 0.78 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="muro_6"><static>true</static><pose>0.9 0.19999999999999996 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.1 2.0 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.1 2.0 0.6</size></box></geometry><material><ambient>0.86 0.84 0.78 1</ambient><diffuse>0.86 0.84 0.78 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="muro_7"><static>true</static><pose>0.9 2.55 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.1 0.8999999999999999 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.1 0.8999999999999999 0.6</size></box></geometry><material><ambient>0.86 0.84 0.78 1</ambient><diffuse>0.86 0.84 0.78 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="muro_8"><static>true</static><pose>1.45 0.6 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>1.1 0.1 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>1.1 0.1 0.6</size></box></geometry><material><ambient>0.86 0.84 0.78 1</ambient><diffuse>0.86 0.84 0.78 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="muro_9"><static>true</static><pose>3.45 0.6 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>1.1 0.1 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>1.1 0.1 0.6</size></box></geometry><material><ambient>0.86 0.84 0.78 1</ambient><diffuse>0.86 0.84 0.78 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="muro_10"><static>true</static><pose>-3.35 0.9 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>1.2999999999999998 0.1 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>1.2999999999999998 0.1 0.6</size></box></geometry><material><ambient>0.86 0.84 0.78 1</ambient><diffuse>0.86 0.84 0.78 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="muro_11"><static>true</static><pose>-1.35 0.9 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.9 0.1 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.9 0.1 0.6</size></box></geometry><material><ambient>0.86 0.84 0.78 1</ambient><diffuse>0.86 0.84 0.78 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="sofa"><static>true</static><pose>-2.6 -2.55 0.210 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>1.7 0.7 0.42</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>1.7 0.7 0.42</size></box></geometry><material><ambient>0.15 0.35 0.55 1</ambient><diffuse>0.15 0.35 0.55 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="mesa_centro"><static>true</static><pose>-2.5 -1.35 0.175 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.8 0.45 0.35</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.8 0.45 0.35</size></box></geometry><material><ambient>0.45 0.28 0.14 1</ambient><diffuse>0.45 0.28 0.14 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="mueble_tv"><static>true</static><pose>-3.7 -0.4 0.200 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.4 1.2 0.4</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.4 1.2 0.4</size></box></geometry><material><ambient>0.2 0.2 0.22 1</ambient><diffuse>0.2 0.2 0.22 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="planta"><static>true</static><pose>0.45 -2.6 0.25 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><cylinder><radius>0.16</radius><length>0.5</length></cylinder></geometry></collision>
+      <visual name="v"><geometry><cylinder><radius>0.16</radius><length>0.5</length></cylinder></geometry><material><ambient>0.1 0.5 0.15 1</ambient><diffuse>0.1 0.5 0.15 1</diffuse></material></visual></link></model>
+    <model name="cama"><static>true</static><pose>2.9 -1.9 0.225 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>1.9 1.4 0.45</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>1.9 1.4 0.45</size></box></geometry><material><ambient>0.65 0.2 0.25 1</ambient><diffuse>0.65 0.2 0.25 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="ropero"><static>true</static><pose>1.6 0.28 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>1.0 0.45 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>1.0 0.45 0.6</size></box></geometry><material><ambient>0.45 0.28 0.14 1</ambient><diffuse>0.45 0.28 0.14 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="barra_cocina"><static>true</static><pose>3.65 2.1 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.55 1.6 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.55 1.6 0.6</size></box></geometry><material><ambient>0.55 0.55 0.58 1</ambient><diffuse>0.55 0.55 0.58 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="pata_mesa_0"><static>true</static><pose>1.75 1.6 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.05 0.05 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.05 0.05 0.6</size></box></geometry><material><ambient>0.45 0.28 0.14 1</ambient><diffuse>0.45 0.28 0.14 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="pata_mesa_1"><static>true</static><pose>2.65 1.6 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.05 0.05 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.05 0.05 0.6</size></box></geometry><material><ambient>0.45 0.28 0.14 1</ambient><diffuse>0.45 0.28 0.14 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="pata_mesa_2"><static>true</static><pose>1.75 2.2 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.05 0.05 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.05 0.05 0.6</size></box></geometry><material><ambient>0.45 0.28 0.14 1</ambient><diffuse>0.45 0.28 0.14 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="pata_mesa_3"><static>true</static><pose>2.65 2.2 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.05 0.05 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.05 0.05 0.6</size></box></geometry><material><ambient>0.45 0.28 0.14 1</ambient><diffuse>0.45 0.28 0.14 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="escritorio"><static>true</static><pose>-3.4 2.5 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>1.0 0.55 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>1.0 0.55 0.6</size></box></geometry><material><ambient>0.45 0.28 0.14 1</ambient><diffuse>0.45 0.28 0.14 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="librero"><static>true</static><pose>-1.2 2.75 0.300 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>1.0 0.3 0.6</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>1.0 0.3 0.6</size></box></geometry><material><ambient>0.35 0.2 0.1 1</ambient><diffuse>0.35 0.2 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="caja_roja"><static>true</static><pose>-0.55 -1.9 0.150 0 0 0.5</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.3 0.3 0.3</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.3 0.3 0.3</size></box></geometry><material><ambient>0.85 0.1 0.1 1</ambient><diffuse>0.85 0.1 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="caja_verde"><static>true</static><pose>-3.2 1.35 0.150 0 0 0.2</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.25 0.35 0.3</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.25 0.35 0.3</size></box></geometry><material><ambient>0.1 0.65 0.2 1</ambient><diffuse>0.1 0.65 0.2 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="cilindro_azul"><static>true</static><pose>1.55 -2.5 0.2 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><cylinder><radius>0.13</radius><length>0.4</length></cylinder></geometry></collision>
+      <visual name="v"><geometry><cylinder><radius>0.13</radius><length>0.4</length></cylinder></geometry><material><ambient>0.1 0.2 0.85 1</ambient><diffuse>0.1 0.2 0.85 1</diffuse></material></visual></link></model>
+  </world>
+</sdf>

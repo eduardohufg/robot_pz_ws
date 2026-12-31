@@ -1,0 +1,133 @@
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-12-30T02:13:16.295109</created>
+    <modified>2026-12-30T02:13:16.295112</modified>
+    <unit name="meter" meter="1.0"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="e_rayas" name="e_rayas">
+      <profile_COMMON>
+        <newparam sid="su_rayas">
+          <surface type="2D">
+            <init_from>i_rayas</init_from>
+            <format>A8R8G8B8</format>
+          </surface>
+        </newparam>
+        <newparam sid="sa_rayas">
+          <sampler2D>
+            <source>su_rayas</source>
+          </sampler2D>
+        </newparam>
+        <technique sid="common">
+          <phong>
+            <emission>
+              <color>0.0 0.0 0.0 1.0</color>
+            </emission>
+            <ambient>
+              <color>1 1 1 1.0</color>
+            </ambient>
+            <diffuse>
+              <texture texture="sa_rayas" texcoord="UV"/>
+            </diffuse>
+            <specular>
+              <color>0.05 0.05 0.05 1.0</color>
+            </specular>
+            <shininess>
+              <float>10.0</float>
+            </shininess>
+            <reflective>
+              <color>0.0 0.0 0.0 1.0</color>
+            </reflective>
+            <reflectivity>
+              <float>0.0</float>
+            </reflectivity>
+            <transparent>
+              <color>0.0 0.0 0.0 1.0</color>
+            </transparent>
+            <transparency>
+              <float>1.0</float>
+            </transparency>
+          </phong>
+        </technique>
+        <extra>
+          <technique profile="GOOGLEEARTH">
+            <double_sided>0</double_sided>
+          </technique>
+        </extra>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="g_rayas" name="rayas">
+      <mesh>
+        <source id="rayas_v">
+          <float_array count="108" id="rayas_v-array">-0.7 -0.95 0.004 -0.7 0.95 0.004 -0.7 -0.95 0 -0.7 -0.95 0 -0.7 0.95 0.004 -0.7 0.95 0 0.7 -0.95 0 -0.7 -0.95 0.004 -0.7 -0.95 0 0.7 -0.95 0.004 -0.7 -0.95 0.004 0.7 -0.95 0 -0.7 0.95 0.004 0.7 0.95 0.004 -0.7 0.95 0 -0.7 0.95 0 0.7 0.95 0.004 0.7 0.95 0 0.7 0.95 0 0.7 -0.95 0.004 0.7 -0.95 0 0.7 0.95 0.004 0.7 -0.95 0.004 0.7 0.95 0 -0.7 0.95 0 0.7 -0.95 0 -0.7 -0.95 0 0.7 0.95 0 0.7 -0.95 0 -0.7 0.95 0 -0.7 -0.95 0.004 0.7 0.95 0.004 -0.7 0.95 0.004 0.7 -0.95 0.004 0.7 0.95 0.004 -0.7 -0.95 0.004</float_array>
+          <technique_common>
+            <accessor count="36" source="#rayas_v-array" stride="3">
+              <param type="float" name="X"/>
+              <param type="float" name="Y"/>
+              <param type="float" name="Z"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="rayas_n">
+          <float_array count="108" id="rayas_n-array">-1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="36" source="#rayas_n-array" stride="3">
+              <param type="float" name="X"/>
+              <param type="float" name="Y"/>
+              <param type="float" name="Z"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="rayas_u">
+          <float_array count="72" id="rayas_u-array">0 0 0 1 0 0 0 0 0 1 0 1 1 0 0 0 0 0 1 0 0 0 1 0 0 1 1 1 0 1 0 1 1 1 1 1 1 1 1 0 1 0 1 1 1 0 1 1 0 1 1 0 0 0 1 1 1 0 0 1 0 0 1 1 0 1 1 0 1 1 0 0</float_array>
+          <technique_common>
+            <accessor count="36" source="#rayas_u-array" stride="2">
+              <param type="float" name="S"/>
+              <param type="float" name="T"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="rayas_v-vertices">
+          <input semantic="POSITION" source="#rayas_v"/>
+        </vertices>
+        <triangles count="12" material="r_rayas">
+          <input offset="0" semantic="VERTEX" source="#rayas_v-vertices"/>
+          <input offset="1" semantic="NORMAL" source="#rayas_n"/>
+          <input offset="2" semantic="TEXCOORD" source="#rayas_u" set="0"/>
+          <p>0 0 0 1 1 1 2 2 2 3 3 3 4 4 4 5 5 5 6 6 6 7 7 7 8 8 8 9 9 9 10 10 10 11 11 11 12 12 12 13 13 13 14 14 14 15 15 15 16 16 16 17 17 17 18 18 18 19 19 19 20 20 20 21 21 21 22 22 22 23 23 23 24 24 24 25 25 25 26 26 26 27 27 27 28 28 28 29 29 29 30 30 30 31 31 31 32 32 32 33 33 33 34 34 34 35 35 35</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_images>
+    <image id="i_rayas" name="i_rayas">
+      <init_from>../materials/textures/tapete_rayas__rayas.jpg</init_from>
+    </image>
+  </library_images>
+  <library_materials>
+    <material id="m_tapete_rayas_rayas" name="tapete_rayas_rayas">
+      <instance_effect url="#e_rayas"/>
+    </material>
+  </library_materials>
+  <library_visual_scenes>
+    <visual_scene id="s">
+      <node id="n_rayas" name="n_rayas">
+        <instance_geometry url="#g_rayas">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="r_rayas" target="#m_tapete_rayas_rayas">
+                <bind_vertex_input semantic="UV" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#s"/>
+  </scene>
+</COLLADA>

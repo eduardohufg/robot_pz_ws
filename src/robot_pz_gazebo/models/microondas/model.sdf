@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="microondas">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://microondas/meshes/microondas.dae</uri></mesh></geometry></visual>
+    </link>
+  </model>
+</sdf>

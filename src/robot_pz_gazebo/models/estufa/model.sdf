@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="estufa">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://estufa/meshes/estufa.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0.0350 0.0000 0.5200 0 0 0</pose><geometry><box><size>0.6900 0.7600 1.0400</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

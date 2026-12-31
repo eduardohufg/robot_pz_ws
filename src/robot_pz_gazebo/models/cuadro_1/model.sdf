@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="cuadro_1">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://cuadro_1/meshes/cuadro_1.dae</uri></mesh></geometry></visual>
+    </link>
+  </model>
+</sdf>

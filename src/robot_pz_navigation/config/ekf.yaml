@@ -1,0 +1,19 @@
+ekf_filter_node:
+  ros__parameters:
+    frequency: 50.0
+    two_d_mode: true
+    publish_tf: true
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+    # Encoders: velocidad lineal y de giro
+    odom0: /odom/ruedas
+    odom0_config: [false, false, false, false, false, false,
+                   true, true, false, false, false, true,
+                   false, false, false]
+    # IMU de 6 ejes: solo giro en z (no tiene magnetómetro, así que no da rumbo absoluto)
+    imu0: /imu/data_raw
+    imu0_config: [false, false, false, false, false, false,
+                  false, false, false, false, false, true,
+                  false, false, false]
+    imu0_queue_size: 20

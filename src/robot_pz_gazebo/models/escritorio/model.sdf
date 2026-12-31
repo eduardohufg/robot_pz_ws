@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="escritorio">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><pose>0 0 0 0 0 0.000000</pose><geometry><mesh><uri>model://escritorio/meshes/escritorio.dae</uri><scale>1.0 1.0 1.0</scale></mesh></geometry></visual>
+      <collision name="c"><pose>0 0 0 0 0 0.000000</pose><geometry><mesh><uri>model://escritorio/meshes/escritorio_colision.dae</uri><scale>1.0 1.0 1.0</scale></mesh></geometry></collision>
+    </link>
+  </model>
+</sdf>

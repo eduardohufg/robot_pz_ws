@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="banco_alto">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://banco_alto/meshes/banco_alto.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0.0000 0.0000 0.3550 0 0 0</pose><geometry><box><size>0.3400 0.3400 0.7100</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="ropero_oscuro">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><pose>0 0 0 0 0 1.570796</pose><geometry><mesh><uri>model://ropero_oscuro/meshes/ropero_oscuro.dae</uri><scale>1.0 1.0 1.0</scale></mesh></geometry></visual>
+      <collision name="c"><pose>0 0 0 0 0 1.570796</pose><geometry><mesh><uri>model://ropero_oscuro/meshes/ropero_oscuro_colision.dae</uri><scale>1.0 1.0 1.0</scale></mesh></geometry></collision>
+    </link>
+  </model>
+</sdf>

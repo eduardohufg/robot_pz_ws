@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="lavadora">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://lavadora/meshes/lavadora.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0.0200 0.0000 0.4300 0 0 0</pose><geometry><box><size>0.6400 0.6200 0.8600</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="lampara_pie">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://lampara_pie/meshes/lampara_pie.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0.0000 0.0000 0.1350 0 0 0</pose><geometry><box><size>0.2200 0.2200 0.2700</size></box></geometry></collision>
+      <collision name="c1"><pose>0.0000 0.0000 0.9500 0 0 0</pose><geometry><box><size>0.0400 0.0400 1.3600</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

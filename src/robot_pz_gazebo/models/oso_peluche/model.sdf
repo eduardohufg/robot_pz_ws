@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="oso_peluche">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://oso_peluche/meshes/oso_peluche.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0.0650 0.0000 0.2850 0 0 0</pose><geometry><box><size>0.3900 0.4100 0.5700</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

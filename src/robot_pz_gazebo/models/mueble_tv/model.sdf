@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="mueble_tv">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://mueble_tv/meshes/mueble_tv.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0.0075 0.0000 0.2350 0 0 0</pose><geometry><box><size>0.4150 1.4000 0.4700</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

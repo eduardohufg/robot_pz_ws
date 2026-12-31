@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="piso_casa_familiar">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><cast_shadows>false</cast_shadows><geometry><mesh><uri>model://piso_casa_familiar/meshes/piso.dae</uri></mesh></geometry></visual>
+    </link>
+  </model>
+</sdf>

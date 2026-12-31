@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="isla_cocina">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><geometry><mesh><uri>model://isla_cocina/meshes/isla_cocina.dae</uri></mesh></geometry></visual>
+      <collision name="c0"><pose>0.0000 0.0000 0.4350 0 0 0</pose><geometry><box><size>0.7000 1.7000 0.8700</size></box></geometry></collision>
+      <collision name="c1"><pose>0.0000 0.0000 0.8950 0 0 0</pose><geometry><box><size>0.9000 1.9000 0.0500</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

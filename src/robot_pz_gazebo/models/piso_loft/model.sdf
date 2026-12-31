@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="piso_loft">
+    <static>true</static>
+    <link name="link">
+      <visual name="v"><cast_shadows>false</cast_shadows><geometry><mesh><uri>model://piso_loft/meshes/piso.dae</uri></mesh></geometry></visual>
+    </link>
+  </model>
+</sdf>
